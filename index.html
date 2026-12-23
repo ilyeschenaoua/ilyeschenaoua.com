@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ilyes">
+<meta name="apple-mobile-web-app-title" content="Elyas">
 <title>Ilyes Saad Chenaoua</title>
 <meta name="description" content="Ilyes Saad Chenaoua: product, account management and business development in Saudi Arabia.">
 <link rel="canonical" href="https://ilyeschenaoua.com/">
@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="logo-icon.svg?v=4" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=56">
+<link rel="stylesheet" href="extras.css?v=1">
 <!-- Tells search engines who this site is about (not run as a script) -->
 <script type="application/ld+json">
 {
@@ -71,6 +72,7 @@
   </defs>
 </svg>
 
+<canvas id="stars" aria-hidden="true"></canvas>
 <div class="ambient" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
 
 <div class="splash" aria-hidden="true">
@@ -83,7 +85,7 @@
       <path class="draw d3" pathLength="1" d="M82 29.5H44a7 7 0 0 0-7 7V83a7 7 0 0 0 7 7H82" stroke="url(#lgs)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
       <rect class="splash-cursor" x="46" y="53" width="31" height="13.5" rx="3" fill="#fff" filter="url(#lglow)"/>
     </svg>
-    <p class="splash-name" data-text="ILYES SAAD CHENAOUA">ILYES SAAD CHENAOUA</p>
+    <p class="splash-name" data-text="ILYES SAAD KAMAL CHENAOUA">ILYES SAAD KAMAL CHENAOUA</p>
     <p class="splash-sub">&gt; product · clients · growth<span class="caret">_</span></p>
     <div class="splash-bar"><span></span></div>
   </div>
@@ -93,7 +95,7 @@
   <div class="topbar-inner">
     <a class="brand" href="#home" data-view="home" aria-label="Ilyes Saad Chenaoua, home">
       <svg class="brand-mark" viewBox="0 0 120 120" width="34" height="34" aria-hidden="true"><use href="#logo-mark"/></svg>
-      <span class="brand-text">ILYES</span>
+      <span class="brand-text">LYAS</span>
     </a>
     <div class="switch" role="tablist" aria-label="Pages">
       <button role="tab" id="tab-home" aria-controls="view-home" aria-selected="true" data-view="home">Home</button>
@@ -114,7 +116,9 @@
   <div class="home-bg" aria-hidden="true"></div>
   <div class="home-inner wrap">
     <p class="home-kicker">&gt; hello, world<span class="caret">_</span></p>
-    <h2 class="home-title">I'm <span class="grad">Ilyes</span>.<br>Where do you want to go?</h2>
+    <h2 class="home-title">I'm <span class="grad">Elyas</span>.<br>Where do you want to go?</h2>
+    <form class="ask-bar" id="askBar"><span class="ask-spark" aria-hidden="true">✦</span><input id="askIn" autocomplete="off" aria-label="Ask anything about Elyas" placeholder="Ask anything about Elyas"><button type="submit">Ask</button></form>
+    <div class="ask-chips"><button type="button" data-ask="What has Elyas built with AI?">What has he built with AI?</button><button type="button" data-ask="What did he do on the NEOM project?">The NEOM project</button><button type="button" data-fill="I work at ">What can he do for my company?</button><button type="button" data-ask="How can I contact Elyas?">How to reach him</button></div>
     <div class="doors">
       <a class="door door-career" href="#career" data-view="career">
         <span class="door-photo" aria-hidden="true"></span>
@@ -157,9 +161,9 @@
   <img class="avatar" data-for="career" src="avatar-career.jpg" alt="Ilyes Saad Chenaoua, professional portrait" width="112" height="112">
   <img class="avatar" data-for="personal" src="avatar-personal.jpg?v=2" alt="Ilyes, casual selfie in the car" width="112" height="112" hidden>
   <p class="eyebrow">Dammam, Saudi Arabia · open to relocate to Riyadh</p>
-  <h1>Ilyes Saad Chenaoua</h1>
+  <h1>Ilyes Saad Kamal Chenaoua</h1>
   <p class="lede" data-for="career">I build digital products and the client relationships around them: from discovery and requirements to launch, growth and closing the deal.</p>
-  <p class="lede" data-for="personal" hidden>Off the clock you'll find me travelling, in the gym, or somewhere green. Algerian and Saudi roots.</p>
+  <p class="lede" data-for="personal" hidden>Born and raised in Saudi Arabia. Off the clock you'll find me travelling, in the gym, or somewhere green.</p>
   <div class="actions">
     <a class="btn primary" href="mailto:ilyessaadch@gmail.com">ilyessaadch@gmail.com</a>
     <a class="btn" href="tel:+966539004915">+966 53 900 4915</a>
@@ -716,6 +720,11 @@
 <div id="view-personal" class="view" role="tabpanel" aria-labelledby="tab-personal" hidden>
   <main class="wrap">
 
+    <section class="origin reveal">
+      <h2>Where I'm from</h2>
+      <p>I was born and raised in Saudi Arabia. My roots are in <b>Bou Saada, Algeria</b>, an oasis town at the edge of the Sahara that people call the gateway to the desert. The name means "place of happiness". It is hot, it is beautiful, and it explains why I'm always chasing the sun.</p>
+    </section>
+
     <blockquote class="motto reveal">“You miss 100% of the shots you don't take.”</blockquote>
 
     <section class="block reveal">
@@ -787,7 +796,7 @@
       </button>
     </div>
   </div>
-  <p class="footer-giant reveal" aria-hidden="true">ILYES</p>
+  <p class="footer-giant reveal" aria-hidden="true">ELYAS</p>
   <p class="powered">
     <svg viewBox="0 0 120 120" width="14" height="14" aria-hidden="true"><use href="#logo-mark"/></svg>
     Powered by <b>Ilyes Chenaoua</b>
@@ -801,6 +810,16 @@
   <button class="lb-nav lb-next" aria-label="Next photo">›</button>
 </div>
 
+<button class="chat-fab" id="chatFab" type="button" aria-label="Ask about Elyas"><i></i><span>Ask about Elyas</span></button>
+<aside class="chat" id="chat" aria-label="Ask about Elyas">
+  <div class="chat-head"><img src="avatar-personal.jpg" alt=""><div><b>Ask about Elyas</b><small id="chatMode">Connecting</small></div><button class="chat-x" id="chatX" type="button" aria-label="Close chat">×</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-sugg" id="chatSugg"><button type="button" data-ask="Give me a 20 second summary of Elyas.">20 second summary</button><button type="button" data-ask="What is Elyas doing right now?">What he does now</button><button type="button" data-fill="I work at ">Fit for my company</button></div>
+  <form class="chat-form" id="chatForm"><input id="chatIn" autocomplete="off" aria-label="Your question" placeholder="Type a question"><button type="submit">Send</button></form>
+  <p class="chat-note">Answers come only from what Elyas has shared on this site.</p>
+</aside>
 <script src="script.js?v=17"></script>
+<script src="askdata.js?v=1"></script>
+<script src="extras.js?v=1"></script>
 </body>
 </html>
