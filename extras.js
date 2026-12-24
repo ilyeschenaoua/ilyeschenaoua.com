@@ -19,17 +19,13 @@
     (function draw() {
       requestAnimationFrame(draw); if (document.hidden) return;
       if (frame++ % 30 === 0) dark = isDark();
-      const dot = dark ? '150,185,230' : '31,78,121', link = dark ? '110,145,200' : '31,78,121', hot = dark ? '34,211,238' : '59,130,246';
+      const dot = dark ? '150,185,230' : '31,78,121', hot = dark ? '34,211,238' : '59,130,246';
       cx.clearRect(0, 0, w, h);
       for (const p of pts) {
         p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
         const dm = Math.hypot(p.x - mx, p.y - my);
         if (dm < 170) { cx.strokeStyle = `rgba(${hot},${(1 - dm / 170) * .6})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(mx, my); cx.stroke(); p.x += (p.x - mx) / dm * .5; p.y += (p.y - my) / dm * .5; }
         cx.fillStyle = `rgba(${dot},${dark ? .6 : .4})`; cx.fillRect(p.x - 1, p.y - 1, 2, 2);
-      }
-      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-        const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 120) { cx.strokeStyle = `rgba(${link},${(1 - d / 120) * (dark ? .24 : .16)})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
       }
     })();
   })();
