@@ -1,0 +1,3 @@
+# The site itself has no build step. This file only tells Netlify how to bundle the chat function.
+[functions]
+  node_bundler = "esbuild"

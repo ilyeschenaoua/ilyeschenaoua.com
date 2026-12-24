@@ -1,0 +1,8 @@
+{
+  "name": "ilyeschenaoua-site",
+  "private": true,
+  "description": "Static site. The only dependency is for the chat function in netlify/functions.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

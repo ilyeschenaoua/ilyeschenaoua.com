@@ -3,3 +3,6 @@ Mock/
 
 # brand masters and working files, kept locally, not part of the site
 brand/
+
+# installed by Netlify for the chat function
+node_modules/
