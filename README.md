@@ -1,6 +1,6 @@
 # ilyeschenaoua.com
 
-Personal website of Ilyes Saad Chenaoua: career, portfolio and a bit of life off the clock.
+Personal website of Elyas Saad Chenaoua: career, portfolio and a bit of life off the clock.
 
 Live at **https://ilyeschenaoua.com**
 
