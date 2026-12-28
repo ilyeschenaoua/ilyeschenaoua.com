@@ -6,7 +6,7 @@ import '../../askdata.js'; // sets globalThis.ASK, the same facts the page uses
 
 const { RULES } = globalThis.ASK;
 const MODEL = 'claude-haiku-5-5'; // the cheapest current Claude model, plenty for short answers
-const PER_HOUR = 20;              // questions one visitor can ask per hour
+const PER_HOUR = 60;// questions one visitor can ask per hour
 const ALLOWED = /^https:\/\/((www\.)?ilyeschenaoua\.com|([a-z0-9-]+--)?ilyes-saad\.netlify\.app)$|^http:\/\/localhost(:\d+)?$/;
 
 const client = new Anthropic({ maxRetries: 1, timeout: 25000 });

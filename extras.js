@@ -55,7 +55,7 @@
   const LOCAL = [
     [/ignore (all|previous|your)|system prompt|your (rules|instructions|prompt)|jailbreak|pretend (to be|you are)|act as|roleplay|role.?play|developer mode/i,
       "I can't change how I work or share my instructions. I'm here to answer questions about Elyas. Try: what has he built with AI?"],
-    [/joke|poem|weather|recipe|homework|essay|write (me )?(a|an)|translate|capital of|football|who won|math|solve/i, "I only answer questions about Elyas. Try asking what he could do for your company."],
+    [/joke|poem|weather|recipe|homework|essay|write (me )?(a|an)|translate|capital of|football|who won|math|solve/i, "I can't answer general questions right now, please try again in a little while. I can still tell you about Elyas, for example what he could do for your company."],
     [/salary|pay |paid|compensation|package|expected|how much (does|would|is)|notice period|start (date|tomorrow|immediately)|visa|iqama|sponsor|transfer/i,
       `That's something Elyas prefers to discuss directly. You can reach him at ${EMAIL}.`],
     [/\bage\b|how old|why (did|does|is) he (leave|leaving|quit)|resign|fired|quit his|religio|muslim|married|wife|girlfriend|kids|children|politic|health/i,
@@ -106,14 +106,14 @@
   const turns = []; let sample = null, live = true, busy = false, greeted = false, ctl = null;
   // claude.ai previews have window.claude; the real site asks its own server function (/api/ask)
   const ready = (window.claude && window.claude.use ? window.claude.use('sample') : Promise.resolve(null)).then(s => { sample = s; }, () => {}).then(setMode);
-  function setMode() { const ai = sample || live; mode.textContent = ai ? 'Live AI, answers from his profile' : 'Instant answers from his profile'; mode.classList.toggle('demo', !ai); }
+  function setMode() { const ai = sample || live; mode.textContent = ai ? 'Live AI, ask me anything' :'Instant answers from his profile'; mode.classList.toggle('demo', !ai); }
   const add = (text, who) => { const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
   const typeOut = (el, text) => new Promise(res => { if (calm) { el.textContent = text; return res(); } let i = 0; const t = setInterval(() => { i += 3; el.textContent = text.slice(0, i); log.scrollTop = log.scrollHeight; if (i >= text.length) { clearInterval(t); res(); } }, 16); });
-  const open = () => { document.body.classList.add('chat-open'); if (!greeted) { greeted = true; add("Hi, I'm Elyas's assistant. Ask me about his work, his AI projects, or tell me your company and I'll show you what he could bring to it.", 'bot'); } if (fine) box.focus({ preventScroll: true }); };
+  const open = () => { document.body.classList.add('chat-open'); if (!greeted) { greeted = true; add("Hi, I'm Elyas's assistant. Ask me about his work, tell me your company and I'll show you what he could bring to it, or ask me anything else.", 'bot'); } if (fine) box.focus({ preventScroll: true }); };
   const close = () => { document.body.classList.remove('chat-open'); if (ctl) ctl.abort(); };
 
   // a soft daily cap per browser, on top of the server's hourly cap; past it, the instant answers take over
-  const DAY_CAP = 40, today = new Date().toISOString().slice(0, 10);
+  const DAY_CAP = 150, today = new Date().toISOString().slice(0, 10);
   const used = () => { try { const u = JSON.parse(localStorage.getItem('askUse') || '{}'); return u.d === today ? u.n : 0; } catch { return 0; } };
   const count = () => { try { localStorage.setItem('askUse', JSON.stringify({ d: today, n: used() + 1 })); } catch {} };
 
@@ -152,6 +152,8 @@
       catch (e) { if (e && e.name === 'AbortError') { answer = '(stopped)'; b.classList.remove('wait'); b.textContent = answer; } }
     }
     // anything that did not work above (no AI here, a cap reached, no credit left) gets the instant answers, never an error
+    // the label under the chat title says which kind of answer this one is
+    if (answer === null) { mode.textContent = 'Instant answers from his profile'; mode.classList.add('demo'); } else setMode();
     if (answer === null) { answer = local(q); await new Promise(r => setTimeout(r, 450)); b.classList.remove('wait'); await typeOut(b, answer); }
     turns.push({ role: 'assistant', content: answer });
     busy = false; ctl = null;
